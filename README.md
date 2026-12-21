@@ -20,7 +20,34 @@ Fragments is a cloud-based data management REST API built with Node.js, Express,
 4. Amazon S3 stores the original content, while DynamoDB stores metadata.
 5. When requested, the API converts content to a supported format without replacing the original.
 
-The diagram represents the academic AWS deployment; the load balancer configuration has not been independently reverified since the deployment ended.
+The architecture reflects the AWS deployment completed during the course, including the ECS service and Application Load Balancer. The cloud resources were subsequently cleaned up.
+
+## Application Demonstration
+
+Screenshots from the final project demonstration, showing the authenticated web interface and format conversion in action.
+
+| Creating a JSON fragment | Converting a PNG fragment to JPEG |
+| --- | --- |
+| ![JSON fragment creation form](docs/screenshots/fragment-creation.jpg) | ![Image conversion preview and download](docs/screenshots/image-conversion.jpg) |
+
+[Watch the full project demonstration](https://youtu.be/LZD0_ihs8f8)
+
+<details>
+<summary>AWS deployment and storage screenshots</summary>
+
+**Amazon ECR:** Published container images, including version `v0.7.1`.
+
+![Amazon ECR image repository](docs/screenshots/ecr-images.jpg)
+
+**Amazon S3:** Stored fragment content as individual objects.
+
+![Stored fragment objects in Amazon S3](docs/screenshots/s3-objects.jpg)
+
+**Amazon DynamoDB:** Active metadata table with `ownerId` as the partition key and `id` as the sort key.
+
+![DynamoDB fragments table](docs/screenshots/dynamodb-table.jpg)
+
+</details>
 
 ## Technology Stack
 
@@ -54,10 +81,25 @@ The diagram represents the academic AWS deployment; the load balancer configurat
 - **Continuous delivery:** Version tags trigger integration tests, followed by pushing a versioned Docker image to Amazon ECR and deploying an updated ECS task definition.
 - **Integration testing:** Docker Compose provides a local environment for testing API behavior and cloud storage integration.
 
+**Final unit test results:** 100 tests passed across 16 test suites, with 96.56% line coverage for the files measured. The AWS storage and Cognito modules were excluded from that coverage report.
+
+<details>
+<summary>View test coverage and successful CI screenshots</summary>
+
+**Jest coverage report**
+
+![100 passing unit tests and coverage report](docs/screenshots/jest-coverage.jpg)
+
+**GitHub Actions:** Successful linting, unit tests, integration tests, and Docker image publishing.
+
+![Successful GitHub Actions CI run](docs/screenshots/github-actions-ci.jpg)
+
+</details>
+
 ## Project Availability
 
 Developed as part of **BTI525 – Web Programming for the Cloud** at Seneca Polytechnic.
 
-Fragments was developed and deployed using an AWS account provided by Seneca Polytechnic for the duration of the course. Access to that account ended upon completion of the semester, so the original live deployment is no longer accessible. Hosting a new deployment independently would incur ongoing AWS costs.
+Fragments was developed and deployed using an AWS account provided by Seneca Polytechnic for the duration of the course. The AWS deployment was tested and demonstrated before its resources were cleaned up at the end of the semester. Access to the academic AWS account has since ended, so the original live deployment is no longer accessible. Hosting a new deployment independently would incur ongoing AWS costs.
 
 The original source code cannot be made public due to academic integrity requirements. This repository therefore serves as a public, documentation-only showcase of the project, including its architecture, functionality, and deployment workflow.
