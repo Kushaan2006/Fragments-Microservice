@@ -58,4 +58,6 @@ The diagram represents the academic AWS deployment; the load balancer configurat
 
 Developed as part of **BTI525 – Web Programming for the Cloud** at Seneca Polytechnic.
 
-This repository is a documentation-only project showcase. The original source code remains private due to academic integrity requirements. The application was deployed to AWS during the course, but the original academic cloud environment is no longer active.
+Fragments was developed and deployed using an AWS account provided by Seneca Polytechnic for the duration of the course. Access to that account ended upon completion of the semester, so the original live deployment is no longer accessible. Hosting a new deployment independently would incur ongoing AWS costs.
+
+The original source code cannot be made public due to academic integrity requirements. This repository therefore serves as a public, documentation-only showcase of the project, including its architecture, functionality, and deployment workflow.
