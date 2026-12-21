@@ -10,6 +10,20 @@ Fragments is a cloud-based data management REST API built with Node.js, Express,
 - **Cloud storage:** Store fragment content in Amazon S3 and its metadata (type, size, and timestamps) in Amazon DynamoDB.
 - **Containerized deployment:** Run the REST API in Docker on AWS ECS Fargate, with Amazon ECR for container images and CloudWatch for application logs.
 
+## Application Demonstration
+
+Screenshots from the final project demonstration, showing the authenticated web interface and format conversion in action.
+
+### Creating a JSON fragment
+
+![JSON fragment creation form](docs/screenshots/fragment-creation.jpg)
+
+### Converting a PNG fragment to JPEG
+
+![Image conversion preview and download](docs/screenshots/image-conversion.jpg)
+
+[Watch the full project demonstration](https://youtu.be/LZD0_ihs8f8)
+
 ## System Architecture
 
 ![Fragments microservice system architecture](docs/system-architecture.png)
@@ -22,18 +36,7 @@ Fragments is a cloud-based data management REST API built with Node.js, Express,
 
 The architecture reflects the AWS deployment completed during the course, including the ECS service and Application Load Balancer. The cloud resources were subsequently cleaned up.
 
-## Application Demonstration
-
-Screenshots from the final project demonstration, showing the authenticated web interface and format conversion in action.
-
-| Creating a JSON fragment | Converting a PNG fragment to JPEG |
-| --- | --- |
-| ![JSON fragment creation form](docs/screenshots/fragment-creation.jpg) | ![Image conversion preview and download](docs/screenshots/image-conversion.jpg) |
-
-[Watch the full project demonstration](https://youtu.be/LZD0_ihs8f8)
-
-<details>
-<summary>AWS deployment and storage screenshots</summary>
+## AWS Deployment & Storage
 
 **Amazon ECR:** Published container images, including version `v0.7.1`.
 
@@ -46,8 +49,6 @@ Screenshots from the final project demonstration, showing the authenticated web 
 **Amazon DynamoDB:** Active metadata table with `ownerId` as the partition key and `id` as the sort key.
 
 ![DynamoDB fragments table](docs/screenshots/dynamodb-table.jpg)
-
-</details>
 
 ## Technology Stack
 
@@ -83,8 +84,7 @@ Screenshots from the final project demonstration, showing the authenticated web 
 
 **Final unit test results:** 100 tests passed across 16 test suites, with 96.56% line coverage for the files measured. The AWS storage and Cognito modules were excluded from that coverage report.
 
-<details>
-<summary>View test coverage and successful CI screenshots</summary>
+### Test Results & CI Screenshots
 
 **Jest coverage report**
 
@@ -93,8 +93,6 @@ Screenshots from the final project demonstration, showing the authenticated web 
 **GitHub Actions:** Successful linting, unit tests, integration tests, and Docker image publishing.
 
 ![Successful GitHub Actions CI run](docs/screenshots/github-actions-ci.jpg)
-
-</details>
 
 ## Project Availability
 
